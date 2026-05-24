@@ -819,6 +819,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         if (params.datetime) {
           task.datetime = params.datetime;
           task.status = 2;
+          // Auto-derive date from datetime so the task is visible in the web
+          // and desktop apps, which require the date field to be set.
+          if (!params.date) task.date = params.datetime.substring(0, 10);
         }
         if (params.due_date) task.due_date = params.due_date;
         if (params.duration) task.duration = params.duration * 60; // Convert to seconds

@@ -703,7 +703,7 @@ export class AkiflowClient {
       links: [],
       done: false,
       done_at: null,
-      datetime_tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      datetime_tz: process.env.AKIFLOW_TIMEZONE ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
       data: {},
       original_date: null,
       original_datetime: null,
@@ -1062,7 +1062,7 @@ export class AkiflowClient {
     }
 
     const nowISO = new Date().toISOString();
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const timezone = process.env.AKIFLOW_TIMEZONE ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
 
     const newSlot = {
       id: crypto.randomUUID(),
