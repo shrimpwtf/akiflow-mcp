@@ -4,3 +4,4 @@ build/
 *.log
 .playwright-mcp/
 .claude/
+.DS_Store
